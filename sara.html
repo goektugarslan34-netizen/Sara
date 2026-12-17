@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2a0a33">
+<title>Saras Palace ♥</title>
+<style>
+  :root {
+    --bg1:#3a0f40; --bg2:#14051a; --card:#fff4fc; --ink:#5a1660; --soft:#f3c8ee;
+    --pink:#ff7ac8; --rose:#e0469a; --lila:#b46be0; --ok:#5cc98d;
+  }
+  * { box-sizing:border-box; }
+  html { background:#14051a; }
+  body { margin:0; font-family: ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", sans-serif;
+         background: radial-gradient(circle at 20% 0%, #6a1f72, transparent 60%), linear-gradient(var(--bg1), var(--bg2));
+         background-attachment: fixed; color:var(--soft); min-height:100vh; }
+  main { max-width: 480px; margin: 0 auto; padding: 22px 14px 50px; }
+  header { text-align:center; margin: 4px 0 16px; }
+  header h1 { margin:0; font-size: 30px; letter-spacing: 2px; color:#fff; }
+  header h1 span { color: var(--pink); }
+  header p { margin: 6px 0 0; opacity:.85; font-size: 15px; }
+  .heart { display:inline-block; animation: beat 1.2s infinite; }
+  @keyframes beat { 0%,100% { transform: scale(1); } 15% { transform: scale(1.25); } 30% { transform: scale(1); } 45% { transform: scale(1.15); } }
+  .card { background: var(--card); color: var(--ink); border-radius: 20px; padding: 16px; margin: 14px 0;
+          box-shadow: 0 6px 24px rgba(0,0,0,.25); }
+  .card h2 { margin: 0 0 12px; font-size: 17px; display:flex; align-items:center; gap:8px; }
+  .row { display:flex; gap:8px; align-items:center; justify-content:space-between; }
+  button { border:0; border-radius: 14px; padding: 12px 18px; font: inherit; font-weight: 700; cursor:pointer;
+           background: linear-gradient(135deg, var(--pink), var(--rose)); color:#fff; }
+  button.ghost { background: #f6dff3; color: var(--ink); }
+  button.small { padding: 6px 11px; font-size: 13px; border-radius: 10px; }
+  button:disabled { opacity: .45; cursor: default; }
+  .big { width:100%; font-size: 17px; padding: 15px; }
+  .status { display:flex; align-items:center; gap:8px; font-weight:700; }
+  .dot { width:11px; height:11px; border-radius:50%; background:#c9a; box-shadow: 0 0 0 3px #f2dbee; }
+  .dot.on { background: var(--ok); box-shadow: 0 0 0 3px #d4f5e3; }
+  .hero { text-align:center; padding: 22px 16px; background: linear-gradient(135deg, #ff9ad6, #b46be0); color:#fff; }
+  .hero b { display:block; font-size: 58px; line-height: 1; letter-spacing: 1px; }
+  .hero small { font-size: 15px; opacity: .95; }
+  .grid { display:grid; grid-template-columns: repeat(2, 1fr); gap:9px; }
+  .stat { background:#fbe7f7; border-radius: 14px; padding: 11px 8px; text-align:center; }
+  .stat b { display:block; font-size: 22px; color: var(--rose); }
+  .stat small { font-size: 12.5px; opacity: .8; }
+  .bar { height: 9px; background:#f3d8ee; border-radius: 6px; overflow:hidden; margin: 3px 0 8px; }
+  .bar i { display:block; height:100%; width:0; background: linear-gradient(90deg, var(--lila), var(--pink)); transition: width .6s; }
+  .lbl { font-size: 14px; display:flex; justify-content:space-between; }
+  .capyname { font-weight: 800; font-size: 16px; margin-bottom: 8px; }
+  .scores { display:grid; grid-template-columns: 1fr auto; gap: 6px 10px; font-size: 14.5px; }
+  .scores b { color: var(--rose); text-align:right; }
+  .clock { display:grid; grid-template-columns: 1fr 1fr; gap:9px; margin-bottom: 10px; }
+  .clock .stat b { font-variant-numeric: tabular-nums; }
+  .ok { color: #2f9b62; font-weight: 700; font-size: 14px; text-align:center; margin: 8px 0 0; min-height: 1.2em; }
+  .hint { font-size: 13px; opacity: .8; margin: 8px 0 0; line-height: 1.45; }
+  .warnbox { background:#fff0d9; color:#7a4a00; border-radius:12px; padding:10px 12px; font-size:14px; line-height:1.45; }
+  .hidden { display:none; }
+  footer { text-align:center; font-size: 13px; opacity: .6; margin-top: 18px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>SARAS <span>PALACE</span></h1>
+    <p>Hallo Melegim <span class="heart">💜</span></p>
+  </header>
+
+  <div id="noBt" class="card hidden">
+    <div class="warnbox">
+      <b>Dieser Browser kann kein Bluetooth.</b><br>
+      Auf dem <b>iPhone</b>: die kostenlose App <b>„Bluefy“</b> installieren und diese Seite darin öffnen.
+    </div>
+  </div>
+
+  <section class="card">
+    <div class="row">
+      <div class="status"><span id="dot" class="dot"></span><span id="connText">Nicht verbunden</span></div>
+      <button id="btnConnect">Verbinden</button>
+    </div>
+    <p class="hint" id="connHint">Board einschalten (oder am Board die App <b>SYNC</b> öffnen), dann „Melegim &lt;3“ auswählen.</p>
+  </section>
+
+  <div id="app" class="hidden">
+    <section class="card hero">
+      <b id="sTage">–</b>
+      <small>Tage zusammen 💕</small>
+    </section>
+
+    <section class="card">
+      <h2>✨ Deine Stats <button class="small ghost" id="btnRefresh" style="margin-left:auto">↻</button></h2>
+      <div class="grid">
+        <div class="stat"><b id="sHerzen">–</b><small>Herzen</small></div>
+        <div class="stat"><b id="sGut">–</b><small>Gutscheine</small></div>
+        <div class="stat"><b id="sSerie">–</b><small>Capy-Serie</small></div>
+        <div class="stat"><b id="sAkku">–</b><small>Akku</small></div>
+      </div>
+    </section>
+
+    <section class="card" id="capyCard">
+      <h2>🐹 Dein Capy</h2>
+      <div class="capyname" id="sCapy">Capy</div>
+      <div class="lbl"><span>♥ Liebe</span><span id="vLiebe"></span></div><div class="bar"><i id="bLiebe"></i></div>
+      <div class="lbl"><span>🍉 Satt</span><span id="vSatt"></span></div><div class="bar"><i id="bSatt"></i></div>
+      <div class="lbl"><span>🌙 Energie</span><span id="vEnergie"></span></div><div class="bar"><i id="bEnergie"></i></div>
+      <div class="lbl"><span>⭐ Spaß</span><span id="vSpass"></span></div><div class="bar"><i id="bSpass"></i></div>
+    </section>
+
+    <section class="card" id="hiCard">
+      <h2>🏆 Highscores</h2>
+      <div class="scores" id="scores"></div>
+    </section>
+
+    <section class="card">
+      <h2>🕒 Uhrzeit</h2>
+      <div class="clock">
+        <div class="stat"><b id="phoneTime">–</b><small>Handy</small></div>
+        <div class="stat"><b id="sUhr">–</b><small id="sDatum">Board</small></div>
+      </div>
+      <button class="big" id="btnTime">Uhrzeit aufs Board übernehmen</button>
+      <p class="ok" id="timeOk"></p>
+    </section>
+  </div>
+
+  <footer>mit Liebe gemacht ♥</footer>
+</main>
+
+<script>
+const NUS    = '6e400001-b5a3-f393-e0a9-e50e24dcca9e';
+const NUS_RX = '6e400002-b5a3-f393-e0a9-e50e24dcca9e';   // wir schreiben
+const NUS_TX = '6e400003-b5a3-f393-e0a9-e50e24dcca9e';   // Board antwortet
+const $ = id => document.getElementById(id);
+const p2 = v => String(v).padStart(2, '0');
+let device = null, rx = null, tx = null, lineBuf = '', waiters = [], busy = false, autoTimer = null;
+
+// Sonderzeichen vom Board (CP437) lesbar machen
+const CP = { 0x8E:'Ä', 0x99:'Ö', 0x9A:'Ü', 0x80:'Ç', 0x03:'♥' };
+const decode = bytes => { let s = ''; for (const b of bytes) s += CP[b] ?? String.fromCharCode(b); return s; };
+
+if (!navigator.bluetooth) $('noBt').classList.remove('hidden');
+
+// Handy-Uhr live
+setInterval(() => { const n = new Date(); $('phoneTime').textContent = p2(n.getHours()) + ':' + p2(n.getMinutes()); }, 1000);
+
+// ---------- Verbindung -------------------------------------------------------
+$('btnConnect').onclick = async () => {
+  if (device && device.gatt.connected) { device.gatt.disconnect(); return; }
+  try {
+    device = await navigator.bluetooth.requestDevice({ filters: [{ namePrefix: 'Melegim' }], optionalServices: [NUS] });
+    device.addEventListener('gattserverdisconnected', onDisconnect);
+    $('connText').textContent = 'Verbinde …';
+    const server = await device.gatt.connect();
+    const svc = await server.getPrimaryService(NUS);
+    rx = await svc.getCharacteristic(NUS_RX);
+    tx = await svc.getCharacteristic(NUS_TX);
+    await tx.startNotifications();
+    tx.addEventListener('characteristicvaluechanged', e => onData(new Uint8Array(e.target.value.buffer)));
+    $('dot').classList.add('on'); $('connText').textContent = 'Verbunden 💜';
+    $('btnConnect').textContent = 'Trennen'; $('connHint').classList.add('hidden');
+    $('app').classList.remove('hidden');
+    await guard(async () => { await setTime(); await refreshInfo(); });   // Uhr gleich mitstellen
+    autoTimer = setInterval(() => { if (!busy) guard(refreshInfo, true); }, 30000);
+  } catch (e) {
+    $('connText').textContent = 'Nicht verbunden';
+    if (e.name !== 'NotFoundError') alert('Verbinden hat nicht geklappt: ' + e.message);
+  }
+};
+function onDisconnect() {
+  clearInterval(autoTimer); rx = tx = null;
+  $('dot').classList.remove('on'); $('connText').textContent = 'Getrennt';
+  $('btnConnect').textContent = 'Verbinden'; $('connHint').classList.remove('hidden');
+}
+function onData(bytes) {
+  lineBuf += decode(bytes);
+  let i;
+  while ((i = lineBuf.indexOf('\n')) >= 0) {
+    const line = lineBuf.slice(0, i).replace('\r', ''); lineBuf = lineBuf.slice(i + 1);
+    const w = waiters.find(w => w.test(line));
+    if (w) { waiters = waiters.filter(x => x !== w); w.resolve(line); }
+  }
+}
+function expect(test, ms = 8000) {
+  return new Promise((resolve, reject) => {
+    const w = { test, resolve };
+    waiters.push(w);
+    setTimeout(() => { if (waiters.includes(w)) { waiters = waiters.filter(x => x !== w); reject(new Error('Keine Antwort vom Board')); } }, ms);
+  });
+}
+async function send(cmd) {
+  const u8 = new TextEncoder().encode(cmd + '\n');
+  for (let o = 0; o < u8.length; o += 120) {
+    const part = u8.slice(o, o + 120);
+    if (rx.writeValueWithResponse) await rx.writeValueWithResponse(part); else await rx.writeValue(part);
+  }
+}
+async function ask(cmd, test, ms) { const pr = expect(test, ms); await send(cmd); return pr; }
+async function guard(fn, quiet = false) {
+  if (busy || !rx) return; busy = true;
+  document.querySelectorAll('#app button').forEach(b => b.disabled = true);
+  try { await fn(); } catch (e) { if (!quiet) alert(e.message); }
+  busy = false; document.querySelectorAll('#app button').forEach(b => b.disabled = false);
+}
+
+// ---------- Stats --------------------------------------------------------------
+function setBar(id, v) { v = Math.max(0, Math.min(100, v | 0)); $('b' + id).style.width = v + '%'; $('v' + id).textContent = v + '%'; }
+async function refreshInfo() {
+  const d = JSON.parse(await ask('#info', l => l.startsWith('{')));
+  $('sTage').textContent = d.tage ?? '–';
+  $('sHerzen').textContent = d.herzen ?? '–';
+  $('sGut').textContent = d.gutscheine ? d.gutscheine[0] + ' / ' + d.gutscheine[1] : '–';
+  $('sAkku').textContent = d.akku == null ? '–' : d.akku < 0 ? 'USB' : d.akku + '%' + (d.laedt ? ' ⚡' : '');
+  $('sUhr').textContent = d.uhr ?? '–';
+  $('sDatum').textContent = 'Board' + (d.datum ? ' · ' + d.datum : '');
+  if (d.capy) {
+    $('sSerie').textContent = '🔥 ' + d.capy.serie;
+    $('sCapy').textContent = (['Baby', 'Teenie', 'Großes'][d.capy.stufe] ?? '') + ' Capy' + (d.capy.schlaeft ? ' · schläft 💤' : '');
+    setBar('Liebe', d.capy.liebe); setBar('Satt', d.capy.satt); setBar('Energie', d.capy.energie); setBar('Spass', d.capy.spass);
+  } else $('capyCard').classList.add('hidden');
+  if (Array.isArray(d.hi)) {
+    const names = ['Bricks', 'Blast', 'Flying Capy', 'Racer'];
+    $('scores').innerHTML = d.hi.slice(0, names.length).map((v, i) => `<span>${names[i]}</span><b>${v}</b>`).join('');
+  } else $('hiCard').classList.add('hidden');
+}
+$('btnRefresh').onclick = () => guard(refreshInfo);
+
+// ---------- Uhrzeit --------------------------------------------------------------
+// Das Board nimmt Stunden und Minuten. Kurz vor einer vollen Minute warten wir
+// den Minutenwechsel ab, damit die Board-Uhr nicht fast eine Minute nachgeht.
+async function setTime() {
+  let n = new Date();
+  if (n.getSeconds() >= 45) { $('timeOk').textContent = 'Einen Moment …'; await new Promise(r => setTimeout(r, (61 - n.getSeconds()) * 1000)); n = new Date(); }
+  const r = await ask(`#datum ${p2(n.getDate())}.${p2(n.getMonth() + 1)}.${n.getFullYear()} ${p2(n.getHours())}:${p2(n.getMinutes())}`,
+                      l => l.startsWith('OK') || l.startsWith('FEHLER'));
+  if (r.startsWith('FEHLER')) throw new Error('Uhr stellen ging nicht: ' + r);
+  $('timeOk').textContent = '✓ Uhrzeit übernommen (' + p2(n.getHours()) + ':' + p2(n.getMinutes()) + ')';
+}
+$('btnTime').onclick = () => guard(async () => { await setTime(); await refreshInfo(); });
+</script>
+</body>
+</html>
